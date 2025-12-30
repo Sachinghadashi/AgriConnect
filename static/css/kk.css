@@ -1,0 +1,93 @@
+
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #c8d1da;
+    margin: 0;
+    padding: 20px;
+}
+header {
+    background-color: #d2c72f;
+    text-align: center;
+
+}
+
+nav {
+    background-color: #d2c72f;
+    padding: 5px;
+    text-align: left;
+}
+
+nav a {
+    color: rgb(60, 9, 228);
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+h2 {
+    text-align: center;
+    color: #333;
+}
+.booking-card {
+    background: rgb(245, 116, 116);
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    margin: 15px auto;
+    max-width: 500px;
+    display: flex; /* Enables flexbox layout */
+    flex-direction: column; /* Stacks the card elements vertically */
+    border: 1px solid #ddd; /* Add a border to the card */
+    border-radius: 8px; /* Round the corners */
+    padding: 20px;
+    width: 300px; /* Set a width for the card */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Add a shadow for depth */
+    background-color: #fff; /* White background color */
+}
+
+h3 {
+    color: #007bff;
+    margin: 5px 0;
+}
+
+p {
+    color: #555;
+    margin: 5px 0;
+}
+
+.cancel-button {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.cancel-button:hover {
+    background-color: #c82333;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    text-align: center;
+}
+
+li {
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    margin: 5px auto;
+    max-width: 400px;
+}
+
+.success {
+    background-color: #28a745;
+}
+
+.error {
+    background-color: #dc3545;
+}

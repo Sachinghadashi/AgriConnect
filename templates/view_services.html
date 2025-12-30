@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Services</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f5f7fa;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .hero-header {
+            background: linear-gradient(to right, #43cea2, #185a9d);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .service-card {
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .logout-btn {
+            text-align: right;
+        }
+
+        .section-title {
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn-success {
+            background-color: #28a745;
+            border: none;
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+        }
+        .card-text1{
+            color: rgb(253, 0, 0);
+        }
+        .card-title{
+            color: #0fd53a;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Hero -->
+    <header class="hero-header">
+        <h1 class="mb-2">Agriculture Labour Marketplace</h1>
+        <p class="lead">Connecting farmers with experienced labor contractors for all farm-related activities!</p>
+    </header>
+
+    <!-- Navigation & Logout -->
+    <div class="container mt-4 mb-3">
+        <div class="d-flex justify-content-between">
+            <a href="/farmer/booked_services" class="btn btn-outline-primary">📋 View Booked Services</a>
+            <a href="/farmer/login" class="btn btn-outline-danger">👨‍🌾 Logout</a>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <div class="container">
+        <h2 class="text-center section-title">✨ Available Services</h2>
+        <div class="row">
+            {% for service in services %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card service-card p-3">
+                    <div class="card-body">
+                        <h2 class="card-title">{{ service['service_name'] }}</h2>
+                        <p class="card-text"><strong>Description:</strong> {{ service['description'] }}</p>
+                        <p class="card-text"><strong>Labour Details:</strong> {{ service['LabourDIS'] }}</p>
+                        <p class="card-text"><strong>Availability:</strong> {{ service['availability'] }}</p>
+                        <p class="card-text"><strong>Contractor:</strong> {{ service['contractor_name'] }}</p>
+                        <p class="card-text1"><strong>Price:</strong> ₹{{ service['price'] }}</p>
+                        <p class="card-text"><strong>Contact:</strong> {{ service['contact'] }}</p>
+                        <form action="/book_service/{{ service['_id'] }}" method="POST" onsubmit="return confirmBooking();">
+                            <div class="mb-3 mt-2">
+                                <label for="farmer_email" class="form-label">Your Email:</label>
+                                <input type="email" id="farmer_email" name="farmer_email" class="form-control" required>
+                            </div>
+                            <button type="submit" class="btn btn-success w-100">Book Service</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Booking Confirmation Script -->
+    <script>
+        function confirmBooking() {
+            return confirm("Are you sure you want to book this service?");
+        }
+    </script>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

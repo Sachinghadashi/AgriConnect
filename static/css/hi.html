@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/hi.css">
+    <style>
+        .lang-toggle {
+            padding: 10px 20px;
+            cursor: pointer;
+            background-color: #198754;
+            color: white;
+            border: none;
+            font-size: 16px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .lang-toggle:hover {
+            background-color: #146c43;
+        }
+        footer img {
+            border-radius: 50%;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+    <!-- Header -->
+    <header class="bg-success text-white text-center py-4">
+        <div class="container">
+            <h1 class="mb-2">Agriculture Labour Marketplace</h1>
+            <h6 class="mb-3">Connecting farmers with experienced labor contractors for all farm-related activities!</h6>
+            <nav>
+                <a href="http://127.0.0.1:5000/" class="btn btn-light me-2">Home</a>
+                <button class="lang-toggle" onclick="toggleLanguage()">View in Marathi</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container my-5">
+        <!-- English Text -->
+        <section id="english-text">
+            <p class="fs-5">
+                The Agricultural Labor Marketplace is a service-based platform that bridges the gap between farmers and labor contractors,
+                facilitating the efficient exchange of agricultural services.<br>
+                The platform enables labor contractors to offer specialized services, such as planting, harvesting, and farm maintenance,
+                while allowing farmers to browse and book these services based on their needs.<br>
+                It includes features like farmer and labor contractor registration, service postings, service booking, and an admin panel for managing users,
+                services, and bookings.<br>
+                By leveraging digital tools, the platform seeks to enhance accessibility, improve efficiency,
+                and create a seamless communication channel between stakeholders in the agricultural sector.
+            </p>
+        </section>
+
+        <!-- Marathi Text -->
+        <section id="marathi-text" style="display: none;">
+            <p class="fs-5">
+                कृषी कामगार बाजारपेठ ही एक सेवा-आधारित प्लॅटफॉर्म आहे जी शेतकऱ्यांना आणि मजुरी कंत्राटदारांना एकमेकांशी जोडते,
+                शेती संबंधित सेवा कार्यक्षमतेने देण्याचा एक मार्ग प्रदान करते.<br>
+                या प्लॅटफॉर्मवर मजुरी कंत्राटदारांना विशेष सेवा देण्याची संधी मिळते, जसे की लागवड, कापणी, आणि शेतीचे देखभाल कार्य,
+                तसेच शेतकऱ्यांना या सेवा पाहून त्यांचे आवश्यकतेनुसार बुकिंग करण्याची संधी मिळते.<br>
+                यामध्ये शेतकरी आणि मजुरी कंत्राटदारांची नोंदणी, सेवा पोस्टिंग, सेवा बुकिंग आणि वापरकर्त्यांचे व्यवस्थापन, सेवा आणि बुकिंगसाठी एक प्रशासकीय पॅनेल यासारखी वैशिष्ट्ये समाविष्ट आहेत.<br>
+                डिजिटल साधनांचा वापर करून, या प्लॅटफॉर्मचा उद्देश उपलब्धता वाढवणे, कार्यक्षमता सुधारणा करणे,
+                आणि कृषी क्षेत्रातील सर्व संबंधित लोकांमध्ये सहज संवाद साधण्यासाठी एक सुलभ चॅनेल तयार करणे आहे.
+            </p>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-4">
+        <div class="container">
+            <img src="sachin photo.jpg" alt="Developer Photo" width="90" height="90">
+            <p class="mt-2 mb-0"><strong>Developer</strong></p>
+            <p>Sachin Ghadashi</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Language Toggle Script -->
+    <script>
+        function toggleLanguage() {
+            var englishText = document.getElementById('english-text');
+            var marathiText = document.getElementById('marathi-text');
+            var button = document.querySelector('.lang-toggle');
+
+            if (englishText.style.display === 'none') {
+                englishText.style.display = 'block';
+                marathiText.style.display = 'none';
+                button.textContent = 'View in Marathi';
+            } else {
+                englishText.style.display = 'none';
+                marathiText.style.display = 'block';
+                button.textContent = 'View in English';
+            }
+        }
+    </script>
+</body>
+</html>

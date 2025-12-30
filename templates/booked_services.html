@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Booked Services</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <header class="bg-primary text-white text-center py-4">
+        <h1>Agriculture Labour Marketplace</h1>
+        <h6>Connecting farmers with experienced labor contractors for all farm-related activities!</h6>
+        <nav>
+            <a href="http://127.0.0.1:5000/services" class="btn btn-light">🔙 Back to Services</a>
+        </nav>
+    </header>
+</head>
+<body>
+
+    <div class="container mt-5">
+        <h2 class="text-center">Booked Services for {{ farmer_name }}</h2>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="alert alert-info">
+                    <ul>
+                        {% for category, message in messages %}
+                            <li class="{{ category }}">{{ message }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        {% if bookings %}
+            <div class="row">
+                {% for booking in bookings %}
+                    <div class="col-md-4">
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ booking['service_name'] }}</h5>
+                                <p><strong>Contractor Name:</strong> {{ booking['contractor_name'] }}</p>
+                                <p><strong>Status:</strong> {{ booking['status'] }}</p>
+
+                                <form action="/cancel_booking/{{ booking['_id'] }}" method="POST" onsubmit="return confirmCancel();">
+                                    <button type="submit" class="btn btn-danger">Cancel Booking</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No bookings found.</p>
+        {% endif %}
+    </div>
+
+    <script>
+        function confirmCancel() {
+            return confirm("Are you sure you want to cancel this booking?");
+        }
+    </script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

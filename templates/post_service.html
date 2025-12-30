@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Post a Service</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #f8f9fa;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .hero-header {
+      background: linear-gradient(to right, #43cea2, #185a9d);
+      color: white;
+      padding: 2rem 0;
+      text-align: center;
+    }
+
+    .form-container {
+      max-width: 600px;
+      margin: 3rem auto;
+      padding: 2rem;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-primary {
+      background-color: #28a745;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background-color: #218838;
+    }
+
+    .logout-link {
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+      padding: 0.5rem;
+    }
+
+    .logout-link:hover {
+      color: #28a745;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header class="hero-header">
+    <h1>Agriculture Labour Marketplace</h1>
+    <p class="lead">Connecting farmers with experienced labor contractors for all farm-related activities!</p>
+    <a href="http://127.0.0.1:5000/contractor/login" class="logout-link">⏻ Logout</a>
+  </header>
+
+  <!-- Post a Service Form -->
+  <div class="form-container">
+    <h2 class="text-center mb-4">Post a Service</h2>
+    <form action="/contractor/post_service" method="POST">
+      <div class="mb-3">
+        <label for="contractor_email" class="form-label">Your Email:</label>
+        <input type="email" id="contractor_email" name="contractor_email" class="form-control" required />
+      </div>
+      <div class="mb-3">
+        <label for="service_name" class="form-label">Service Name:</label>
+        <input type="text" id="service_name" name="service_name" class="form-control" required />
+      </div>
+      <div class="mb-3">
+        <label for="description" class="form-label">Description:</label>
+        <textarea id="description" name="description" rows="4" class="form-control" required></textarea>
+      </div>
+      <div class="mb-3">
+        <label for="LabourDIS" class="form-label">Labour Details:</label>
+        <textarea id="LabourDIS" name="LabourDIS" rows="4" class="form-control" required></textarea>
+      </div>
+      <div class="mb-3">
+        <label for="price" class="form-label">Price:</label>
+        <input type="text" id="price" name="price" class="form-control" required />
+      </div>
+      <div class="mb-3">
+        <label for="contact" class="form-label">Contact:</label>
+        <input type="text" id="contact" name="contact" class="form-control" required />
+      </div>
+      <div class="mb-3">
+        <label for="availability" class="form-label">Availability:</label>
+        <input type="text" id="availability" name="availability" class="form-control" placeholder="e.g., weekdays, weekends, specific dates" required />
+      </div>
+      <button type="submit" class="btn btn-primary w-100">Post Service</button>
+    </form>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

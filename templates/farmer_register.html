@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Registration</title>
+    <link rel="stylesheet" href="/static/css/farmer_register.css">
+    <header>
+        <p><h1>Agriculture Labour Marketplace</h1></p>
+        <p><h6>Connecting farmers with experienced labor contractors for all farm-related activities!</h6></p>
+    </header>
+</head>
+<body>
+    <h2>👨‍🌾 Farmer Registration</h2>
+    <form action="/farmer/register" method="POST">
+        <label for="name">Name:</label><br>
+        <input type="text" id="name" name="name" required><br><br>
+        <label for="email">Email:</label><br>
+        <input type="email" id="email" name="email" required><br><br>
+        <label for="password">Password:</label><br>
+        <input type="password" id="password" name="password" required><br><br>
+        <label for="phone">Phone Number:</label><br>
+        <input type="text" id="phone" name="phone" required><br><br>
+        <button type="submit">Register</button>
+        <p>Already registered? <a href="/farmer/login">Login here</a>.</p>
+        <main>
+            <img src="https://media.istockphoto.com/id/1369215974/vector/man-planting-a-tree-in-garden.jpg?s=612x612&w=0&k=20&c=Iv6WaOsK7IaSM5Dg3mtwTO05LIgIrt1MjquTJPZ0I7U=" alt="Farmers working in the field" class="hero-image">
+        </main>
+    </form>
+
+</body>
+</html>

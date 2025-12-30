@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contractor Registration</title>
+    <link rel="stylesheet" href="/static/css/contractor_register.css">
+    <header>
+        <p><h1>Agriculture Labour Marketplace</h1></p>
+        <p><h6>Connecting farmers with experienced labor contractors for all farm-related activities!</h6></p>
+    </header>
+</head>
+<body>
+    <h2>👩🏻‍💼Labor Contractor Registration</h2>
+    <form action="/contractor/register" method="POST">
+        <label for="name">Name:</label><br>
+        <input type="text" id="name" name="name" required><br><br>
+        <label for="email">Email:</label><br>
+        <input type="email" id="email" name="email" required><br><br>
+        <label for="password">Password:</label><br>
+        <input type="password" id="password" name="password" required><br><br>
+        <label for="phone">Phone Number:</label><br>
+        <input type="text" id="phone" name="phone" required><br><br>
+        <button type="submit">Register</button>
+        <main>
+            <img src="https://media.istockphoto.com/id/1372170164/vector/set-of-gardening-people-gardeners-or-farmers.jpg?s=612x612&w=0&k=20&c=jLaCPhoi6bm-Llu3VWiuNf8QUmhrs2w_eryuubzJ0Vo=" alt="Farmers working in the field" class="hero-image">
+        </main>
+    </form>
+    <p>Already registered? <a href="/contractor/login">Login here</a>.</p>
+</body>
+</html>

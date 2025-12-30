@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Manage Farmers</title>
+</head>
+<body>
+    <h1>Admin Panel - Manage Farmers</h1>
+    <table border="1">
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Action</th>
+        </tr>
+        {% for farmer in farmers %}
+        <tr>
+            <td>{{ farmer.name }}</td>
+            <td>{{ farmer.email }}</td>
+            <td>{{ farmer.phone }}</td>
+            <td>
+                <form action="{{ url_for('remove_farmer', farmer_id=farmer._id) }}" method="post">
+                    <button type="submit">Remove</button>
+                </form>
+                
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

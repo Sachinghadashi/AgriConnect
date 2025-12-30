@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f1f1f1;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        header {
+            background: linear-gradient(to right, #43cea2, #185a9d);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        header p {
+            font-size: 1.25rem;
+        }
+
+        .container {
+            margin-top: 2rem;
+        }
+
+        .card-link {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .nav-cards {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .nav-cards .card {
+            width: 18rem;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background-color: #fff;
+        }
+
+        .nav-cards .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-body {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .card-body i {
+            font-size: 3rem;
+            color: #43cea2;
+        }
+
+        .card-body h5 {
+            font-size: 1.5rem;
+            margin-top: 1rem;
+            color: #333;
+        }
+
+        .card-body p {
+            font-size: 1rem;
+            color: #777;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-primary {
+            background-color: #43cea2;
+            border-color: #43cea2;
+            border-radius: 30px;
+            padding: 0.5rem 2rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #36b68e;
+            border-color: #36b68e;
+        }
+
+        footer {
+            background-color: #43cea2;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <h1>Agriculture Labour Marketplace</h1>
+        <p>Connecting farmers with experienced labor contractors for all farm-related activities!</p>
+    </header>
+
+    <!-- Navigation Cards -->
+    <div class="container">
+        <div class="nav-cards">
+            <!-- Farmer Login Card -->
+            <div class="card">
+                <a href="/farmer/login" class="card-link">
+                    <div class="card-body">
+                        <i class="fas fa-user-farm"></i>
+                        <h5 class="card-title">Farmer Login</h5>
+                        <p class="card-text">Access your farm-related services and manage your bookings.</p>
+                        <button class="btn btn-primary">Login</button>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Labour Contractor Login Card -->
+            <div class="card">
+                <a href="/contractor/login" class="card-link">
+                    <div class="card-body">
+                        <i class="fas fa-tractor"></i>
+                        <h5 class="card-title">Labour Contractor Login</h5>
+                        <p class="card-text">Manage your labor services and connect with farmers.</p>
+                        <button class="btn btn-primary">Login</button>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Admin Login Card -->
+            <div class="card">
+                <a href="/admin/login" class="card-link">
+                    <div class="card-body">
+                        <i class="fas fa-cogs"></i>
+                        <h5 class="card-title">Admin Login</h5>
+                        <p class="card-text">Monitor and manage the platform and its users.</p>
+                        <button class="btn btn-primary">Login</button>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2025 Agriculture Labour Marketplace. All rights reserved.</p>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
